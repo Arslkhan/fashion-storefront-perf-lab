@@ -1,0 +1,41 @@
+{
+  "name": "@shop/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vue 3 component library (Tailwind) for the storefront, documented in Storybook",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@shop/storefront-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@shop/tsconfig": "workspace:*",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/vue3-vite": "^11.0.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^20.0.0",
+    "storybook": "^11.0.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

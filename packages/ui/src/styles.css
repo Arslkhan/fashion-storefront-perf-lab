@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+/* Utilities used inside the library's components must be generated in the consuming app too. */
+@source './components';
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --color-ink: #16181d;
+  --color-muted: #5b616e;
+  --color-line: #d9dce2;
+  --color-surface: #ffffff;
+  --color-subtle: #f4f5f7;
+  --color-accent: #1f3a5f;
+  --color-accent-contrast: #ffffff;
+  --color-sale: #b3261e;
+  --min-target: 2.75rem; /* 44px touch target */
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

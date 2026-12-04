@@ -1,0 +1,10 @@
+{
+  "extends": "@shop/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "jsx": "preserve"
+  },
+  "include": ["src", "test", ".storybook", "vite.config.ts"]
+}
