@@ -1,0 +1,34 @@
+{
+  "name": "@shop/storefront-nuxt",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nuxt module: registers keyed composables (useRpc, useProducts, useBasket, ...) and the server-side RPC endpoint",
+  "type": "module",
+  "exports": {
+    ".": "./src/module.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.2.2",
+    "@shop/storefront-core": "workspace:*",
+    "defu": "^6.1.4"
+  },
+  "peerDependencies": {
+    "h3": "^1.15.0",
+    "nitropack": "^2.12.0",
+    "nuxt": ">=4.2.2"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "^4.7.1",
+    "@shop/tsconfig": "workspace:*",
+    "@types/node": "^22.0.0",
+    "h3": "^1.15.0",
+    "nitropack": "^2.12.0",
+    "nuxt": "^4.7.1",
+    "vitest": "^3.2.0",
+    "vue": "^3.5.47"
+  }
+}
