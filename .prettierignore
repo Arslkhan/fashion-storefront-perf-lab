@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.changeset/*.md
+CHANGELOG.md
+.nuxt
+.output
+dist
+coverage
+storybook-static

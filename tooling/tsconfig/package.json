@@ -1,0 +1,10 @@
+{
+  "name": "@shop/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared strict TypeScript configs",
+  "files": [
+    "base.json",
+    "library.json"
+  ]
+}
