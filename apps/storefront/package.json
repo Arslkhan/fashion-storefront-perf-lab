@@ -8,17 +8,28 @@
     "build": "nuxt build",
     "preview": "nuxt preview --port 3000",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint ."
   },
   "dependencies": {
+    "@nuxt/image": "^2.2.1",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@pinia/nuxt": "^1.0.3",
     "@shop/storefront-core": "workspace:*",
     "@shop/storefront-nuxt": "workspace:*",
+    "@shop/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
     "nuxt": "^4.7.1",
+    "pinia": "^4.1.0",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
     "@shop/tsconfig": "workspace:*",
+    "eslint": "^9.39.5",
     "typescript": "~5.9.3",
-    "vue-tsc": "^3.0.0"
+    "vue-tsc": "^3.0.0",
+    "@shop/eslint-config": "workspace:*"
   }
 }

@@ -1,21 +1,27 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 import type { ProductCardImage } from './ProductCard.vue'
 import PriceTag from './PriceTag.vue'
 import QuantityStepper from './QuantityStepper.vue'
 
-defineProps<{
-  name: string
-  brand: string
-  href: string
-  size: string
-  colour: string
-  image: ProductCardImage
-  /** Unit price in cents. */
-  price: { current: number; original?: number | null; discountPercent?: number | null }
-  maxQuantity: number
-  locale: string
-  removeLabel: string
-}>()
+withDefaults(
+  defineProps<{
+    linkComponent?: string | Component
+    name: string
+    brand: string
+    href: string
+    size: string
+    colour: string
+    image: ProductCardImage
+    /** Unit price in cents. */
+    price: { current: number; original?: number | null; discountPercent?: number | null }
+    maxQuantity: number
+    locale: string
+    removeLabel: string
+    priceLabels?: { current: string; original: string }
+  }>(),
+  { linkComponent: 'a' },
+)
 const quantity = defineModel<number>('quantity', { required: true })
 defineEmits<{ remove: [] }>()
 </script>
@@ -33,13 +39,20 @@ defineEmits<{ remove: [] }>()
     />
     <div class="flex min-w-0 flex-1 flex-col gap-1">
       <p class="text-xs uppercase tracking-wide text-muted">{{ brand }}</p>
-      <a :href="href" class="truncate text-sm font-medium hover:underline">{{ name }}</a>
+      <component
+        :is="linkComponent"
+        :href="href"
+        class="truncate text-sm font-medium hover:underline"
+        >{{ name }}</component
+      >
       <p class="text-xs text-muted">{{ size }} · {{ colour }}</p>
       <PriceTag
         :current="price.current"
         :original="price.original"
         :discount-percent="price.discountPercent"
         :locale="locale"
+        :current-label="priceLabels?.current"
+        :original-label="priceLabels?.original"
       />
       <div class="mt-1 flex items-center justify-between">
         <QuantityStepper v-model="quantity" :max="maxQuantity" />

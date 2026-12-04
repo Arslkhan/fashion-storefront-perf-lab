@@ -1,0 +1,127 @@
+{
+  "shop": {
+    "name": "Linden & Row",
+    "tagline": "Alltagsmode, einfach gemacht"
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "shopBenefits": "Vorteile im Shop"
+  },
+  "usp": ["Kostenloser Versand & Rückversand", "30 Tage Rückgabe", "Kauf auf Rechnung"],
+  "nav": {
+    "home": "Startseite",
+    "wishlist": "Merkliste",
+    "basket": "Warenkorb",
+    "openBasket": "Warenkorb öffnen (keine Artikel) | Warenkorb öffnen (1 Artikel) | Warenkorb öffnen ({count} Artikel)",
+    "language": "Sprache",
+    "breadcrumb": "Brotkrümelnavigation"
+  },
+  "footer": {
+    "note": "Demo-Shop für Performance-Engineering. Kein echter Shop."
+  },
+  "home": {
+    "title": "Startseite",
+    "description": "Alltagsmode für Damen und Herren.",
+    "heroTitle": "Neue Saison, neue Lagen",
+    "heroSubtitle": "Jacken, Strick und Stiefel für die kalte Jahreszeit.",
+    "heroCta": "Damen entdecken",
+    "categories": "Nach Kategorie einkaufen",
+    "brands": "Unsere Marken"
+  },
+  "categories": {
+    "women": "Damen",
+    "men": "Herren",
+    "clothing": "Bekleidung",
+    "shoes": "Schuhe",
+    "accessories": "Accessoires",
+    "dresses": "Kleider",
+    "tops": "Oberteile",
+    "jeans": "Jeans",
+    "jackets": "Jacken",
+    "sneakers": "Sneaker",
+    "boots": "Stiefel",
+    "bags": "Taschen",
+    "t-shirts": "T-Shirts",
+    "shirts": "Hemden"
+  },
+  "colours": {
+    "black": "Schwarz",
+    "white": "Weiß",
+    "grey": "Grau",
+    "navy": "Marine",
+    "blue": "Blau",
+    "green": "Grün",
+    "beige": "Beige",
+    "brown": "Braun",
+    "red": "Rot",
+    "pink": "Rosa",
+    "yellow": "Gelb"
+  },
+  "plp": {
+    "results": "{count} Produkte",
+    "noResults": "Keine Produkte entsprechen deinen Filtern.",
+    "clearFilters": "Alle Filter zurücksetzen",
+    "filters": "Filter",
+    "filtersCount": "Filter ({count})",
+    "showResults": "{count} Ergebnisse anzeigen",
+    "brand": "Marke",
+    "size": "Größe",
+    "colour": "Farbe",
+    "price": "Preis",
+    "sortBy": "Sortieren nach",
+    "pagination": "Produktseiten",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "page": "Seite {page}",
+    "closeFilters": "Filter schließen",
+    "productList": "Produkte"
+  },
+  "sort": {
+    "recommended": "Empfohlen",
+    "price-asc": "Preis: aufsteigend",
+    "price-desc": "Preis: absteigend",
+    "newest": "Neuheiten",
+    "discount": "Höchster Rabatt"
+  },
+  "pdp": {
+    "size": "Größe",
+    "selectSize": "Größe wählen",
+    "soldOut": "ausverkauft",
+    "addToBasket": "In den Warenkorb",
+    "addedToBasket": "Zum Warenkorb hinzugefügt",
+    "addToWishlist": "Zur Merkliste hinzufügen",
+    "removeFromWishlist": "Von der Merkliste entfernen",
+    "material": "Material",
+    "colour": "Farbe",
+    "recommendations": "Das könnte dir auch gefallen",
+    "images": "Produktbilder",
+    "notFound": "Produkt nicht gefunden",
+    "currentPrice": "Aktueller Preis",
+    "originalPrice": "Ursprünglicher Preis"
+  },
+  "basket": {
+    "title": "Warenkorb",
+    "empty": "Dein Warenkorb ist leer.",
+    "continue": "Weiter einkaufen",
+    "subtotal": "Zwischensumme",
+    "viewBasket": "Warenkorb ansehen",
+    "checkout": "Zur Kasse",
+    "checkoutNote": "Die Kasse ist nicht Teil dieser Demo.",
+    "remove": "Entfernen",
+    "clear": "Warenkorb leeren",
+    "close": "Warenkorb schließen",
+    "error": "Warenkorb konnte nicht aktualisiert werden: {message}",
+    "items": "Artikel im Warenkorb"
+  },
+  "wishlist": {
+    "title": "Merkliste",
+    "empty": "Deine Merkliste ist leer.",
+    "count": "{count} gemerkte Artikel"
+  },
+  "error": {
+    "notFound": "Seite nicht gefunden",
+    "generic": "Etwas ist schiefgelaufen",
+    "home": "Zurück zur Startseite"
+  }
+}

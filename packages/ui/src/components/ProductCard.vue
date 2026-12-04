@@ -24,6 +24,8 @@ withDefaults(
     locale: string
     wishlisted?: boolean
     wishlistLabel?: string
+    /** Screen-reader labels for the price, for localisation. */
+    priceLabels?: { current: string; original: string }
     /** Above-the-fold images load eagerly with high fetch priority; the rest are lazy. */
     priority?: boolean
     /** Router link component (e.g. `NuxtLink`); defaults to a plain anchor. */
@@ -83,6 +85,8 @@ defineEmits<{ 'toggle-wishlist': [] }>()
         :original="price.original"
         :discount-percent="price.discountPercent"
         :locale="locale"
+        :current-label="priceLabels?.current"
+        :original-label="priceLabels?.original"
       />
     </div>
   </article>

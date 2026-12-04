@@ -1,0 +1,127 @@
+{
+  "shop": {
+    "name": "Linden & Row",
+    "tagline": "Everyday fashion, made simple"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "shopBenefits": "Shop benefits"
+  },
+  "usp": ["Free shipping & returns", "30-day returns", "Pay on invoice"],
+  "nav": {
+    "home": "Home",
+    "wishlist": "Wishlist",
+    "basket": "Basket",
+    "openBasket": "Open basket (no items) | Open basket (1 item) | Open basket ({count} items)",
+    "language": "Language",
+    "breadcrumb": "Breadcrumb"
+  },
+  "footer": {
+    "note": "Demo storefront for performance engineering. Not a real shop."
+  },
+  "home": {
+    "title": "Home",
+    "description": "Everyday fashion for women and men.",
+    "heroTitle": "New season, new layers",
+    "heroSubtitle": "Jackets, knits and boots for the colder months.",
+    "heroCta": "Shop women",
+    "categories": "Shop by category",
+    "brands": "Our brands"
+  },
+  "categories": {
+    "women": "Women",
+    "men": "Men",
+    "clothing": "Clothing",
+    "shoes": "Shoes",
+    "accessories": "Accessories",
+    "dresses": "Dresses",
+    "tops": "Tops",
+    "jeans": "Jeans",
+    "jackets": "Jackets",
+    "sneakers": "Sneakers",
+    "boots": "Boots",
+    "bags": "Bags",
+    "t-shirts": "T-Shirts",
+    "shirts": "Shirts"
+  },
+  "colours": {
+    "black": "Black",
+    "white": "White",
+    "grey": "Grey",
+    "navy": "Navy",
+    "blue": "Blue",
+    "green": "Green",
+    "beige": "Beige",
+    "brown": "Brown",
+    "red": "Red",
+    "pink": "Pink",
+    "yellow": "Yellow"
+  },
+  "plp": {
+    "results": "{count} products",
+    "noResults": "No products match your filters.",
+    "clearFilters": "Clear all filters",
+    "filters": "Filters",
+    "filtersCount": "Filters ({count})",
+    "showResults": "Show {count} results",
+    "brand": "Brand",
+    "size": "Size",
+    "colour": "Colour",
+    "price": "Price",
+    "sortBy": "Sort by",
+    "pagination": "Product pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {page}",
+    "closeFilters": "Close filters",
+    "productList": "Products"
+  },
+  "sort": {
+    "recommended": "Recommended",
+    "price-asc": "Price: low to high",
+    "price-desc": "Price: high to low",
+    "newest": "Newest",
+    "discount": "Biggest discount"
+  },
+  "pdp": {
+    "size": "Size",
+    "selectSize": "Select a size",
+    "soldOut": "sold out",
+    "addToBasket": "Add to basket",
+    "addedToBasket": "Added to basket",
+    "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "material": "Material",
+    "colour": "Colour",
+    "recommendations": "You may also like",
+    "images": "Product images",
+    "notFound": "Product not found",
+    "currentPrice": "Current price",
+    "originalPrice": "Original price"
+  },
+  "basket": {
+    "title": "Basket",
+    "empty": "Your basket is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "viewBasket": "View basket",
+    "checkout": "Checkout",
+    "checkoutNote": "Checkout is not part of this demo.",
+    "remove": "Remove",
+    "clear": "Clear basket",
+    "close": "Close basket",
+    "error": "Could not update the basket: {message}",
+    "items": "Basket items"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty.",
+    "count": "{count} saved items"
+  },
+  "error": {
+    "notFound": "Page not found",
+    "generic": "Something went wrong",
+    "home": "Back to home"
+  }
+}

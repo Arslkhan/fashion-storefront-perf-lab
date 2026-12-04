@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type Component } from 'vue'
 import AppIcon from './AppIcon.vue'
 import IconButton from './IconButton.vue'
 
@@ -9,8 +9,14 @@ withDefaults(
     label?: string
     previousLabel?: string
     nextLabel?: string
+    linkComponent?: string | Component
   }>(),
-  { label: 'Brands', previousLabel: 'Scroll brands left', nextLabel: 'Scroll brands right' },
+  {
+    label: 'Brands',
+    previousLabel: 'Scroll brands left',
+    nextLabel: 'Scroll brands right',
+    linkComponent: 'a',
+  },
 )
 
 const scroller = ref<HTMLElement>()
@@ -35,12 +41,13 @@ const scrollBy = (direction: 1 | -1) => {
     >
       <ul class="flex snap-x gap-3">
         <li v-for="brand in brands" :key="brand.href" class="snap-start">
-          <a
+          <component
+            :is="linkComponent"
             :href="brand.href"
             class="inline-flex min-h-(--min-target) min-w-32 items-center justify-center rounded-md border border-line px-4 text-sm font-semibold uppercase tracking-wide hover:bg-subtle"
           >
             {{ brand.name }}
-          </a>
+          </component>
         </li>
       </ul>
     </div>

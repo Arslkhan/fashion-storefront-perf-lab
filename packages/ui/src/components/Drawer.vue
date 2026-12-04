@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import IconButton from './IconButton.vue'
 
@@ -12,11 +12,13 @@ const dialog = ref<HTMLDialogElement>()
 // Content renders on first open only, keeping closed flyouts out of the SSR payload and the DOM.
 const rendered = ref(false)
 
-function sync(isOpen: boolean) {
+async function sync(isOpen: boolean) {
   const el = dialog.value
   if (!el) return
   if (isOpen) {
+    // Render the content first: showModal() focuses the first focusable element it finds.
     rendered.value = true
+    await nextTick()
     if (!el.open) el.showModal()
   } else if (el.open) {
     el.close()
