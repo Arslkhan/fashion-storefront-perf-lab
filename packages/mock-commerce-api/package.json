@@ -1,0 +1,25 @@
+{
+  "name": "@shop/mock-commerce-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nitro/H3 mock commerce backend: ~2,000 seeded fashion products, facets, basket, wishlist, configurable latency",
+  "type": "module",
+  "scripts": {
+    "dev": "nitropack dev --port 4000",
+    "build": "nitropack build",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "nitropack prepare && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.0.0",
+    "h3": "^1.15.0",
+    "nitropack": "^2.12.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@shop/tsconfig": "workspace:*",
+    "@types/node": "^22.20.7",
+    "vitest": "^3.2.0"
+  }
+}

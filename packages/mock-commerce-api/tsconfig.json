@@ -1,0 +1,19 @@
+{
+  "extends": ["./.nitro/types/tsconfig.json", "@shop/tsconfig/base.json"],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "#imports": ["./.nitro/types/nitro-imports"],
+      "#src/*": ["./src/*"]
+    }
+  },
+  "include": [
+    ".nitro/types/nitro.d.ts",
+    "server",
+    "src",
+    "test",
+    "nitro.config.ts",
+    "vitest.config.ts"
+  ]
+}
