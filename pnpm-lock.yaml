@@ -35,6 +35,9 @@ importers:
       '@faker-js/faker':
         specifier: ^10.0.0
         version: 10.6.0
+      '@shop/storefront-core':
+        specifier: workspace:*
+        version: link:../storefront-core
       h3:
         specifier: ^1.15.0
         version: 1.15.11
@@ -50,6 +53,18 @@ importers:
         version: link:../../tooling/tsconfig
       '@types/node':
         specifier: ^22.20.7
+        version: 22.20.7
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(terser@5.51.4)
+
+  packages/storefront-core:
+    devDependencies:
+      '@shop/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/tsconfig
+      '@types/node':
+        specifier: ^22.0.0
         version: 22.20.7
       vitest:
         specifier: ^3.2.0

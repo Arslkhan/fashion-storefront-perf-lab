@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.0.0",
+    "@shop/storefront-core": "workspace:*",
     "h3": "^1.15.0",
     "nitropack": "^2.12.0",
     "zod": "^4.1.0"
