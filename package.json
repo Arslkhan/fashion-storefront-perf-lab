@@ -19,7 +19,9 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
     "changeset": "changeset",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "perf:report": "pnpm --filter @shop/perf-lab report",
+    "perf:lhci": "pnpm --filter @shop/perf-lab lhci:optimized"
   },
   "prettier": "@shop/prettier-config",
   "devDependencies": {

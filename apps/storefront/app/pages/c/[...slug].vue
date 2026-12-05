@@ -5,14 +5,16 @@ import {
   getCategoryPagePath,
   SORT_KEYS,
   toProductListParams,
+  type ProductSummary,
   type SortKey,
 } from '@shop/storefront-core'
+import { formatPrice } from '@shop/storefront-core'
 import { AppButton, AppPagination, Breadcrumbs, Drawer, SortSelect } from '@shop/ui'
 
 const PER_PAGE = 24
 
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { categoryLabel } = useLabels()
 const ui = useUiStore()
@@ -27,12 +29,19 @@ if (error.value || !category.value) {
   throw createError({ statusCode: 404, statusMessage: 'Category not found', fatal: true })
 }
 
-const plp = usePlpFilters()
-const { products, pagination, facets, status } = await useProducts({
-  key: 'plp',
-  params: () =>
-    toProductListParams(plp.filters.value, { categoryPath: categoryPath.value, perPage: PER_PAGE }),
-})
+// `products` is declared before the filters so the insights run can read the list in view.
+const products = ref<ProductSummary[]>([])
+const { insights, refresh: refreshInsights } = usePlpInsights(products)
+const plp = usePlpFilters({ onChange: () => void refreshInsights() })
+const {
+  products: listed,
+  pagination,
+  facets,
+  status,
+} = await usePlpProducts(() =>
+  toProductListParams(plp.filters.value, { categoryPath: categoryPath.value, perPage: PER_PAGE }),
+)
+watchEffect(() => (products.value = listed.value))
 
 const title = computed(() => categoryLabel(category.value!.slug, category.value!.name))
 const activeFilters = computed(() => countActiveFilters(plp.filters.value))
@@ -89,6 +98,14 @@ const page = computed({
         <h1 class="text-2xl font-bold">{{ title }}</h1>
         <p class="text-sm text-muted" aria-live="polite">
           {{ t('plp.results', { count: pagination?.total ?? 0 }) }}
+        </p>
+        <p v-if="insights" class="text-sm text-muted" data-testid="plp-insights">
+          {{
+            t('plp.insights', {
+              price: formatPrice(insights.averagePrice, { locale }),
+              brand: insights.topBrand,
+            })
+          }}
         </p>
       </div>
       <div class="flex items-center gap-3">

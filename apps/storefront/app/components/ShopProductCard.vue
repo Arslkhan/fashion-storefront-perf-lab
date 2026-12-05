@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { getProductPath, type Product } from '@shop/storefront-core'
+import { getProductPath, type ProductSummary } from '@shop/storefront-core'
 import { ProductCard } from '@shop/ui'
 
-const props = defineProps<{ product: Product; priority?: boolean }>()
+const props = defineProps<{ product: ProductSummary; priority?: boolean }>()
 
 const localePath = useLocalePath()
 const { locale, t } = useI18n()

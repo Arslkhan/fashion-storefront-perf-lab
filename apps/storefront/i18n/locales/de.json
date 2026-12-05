@@ -75,7 +75,8 @@
     "nextPage": "Nächste Seite",
     "page": "Seite {page}",
     "closeFilters": "Filter schließen",
-    "productList": "Produkte"
+    "productList": "Produkte",
+    "insights": "Durchschnittspreis in der Ansicht {price} · beste Übereinstimmung {brand}"
   },
   "sort": {
     "recommended": "Empfohlen",

@@ -99,8 +99,14 @@ export interface Pagination {
   totalPages: number
 }
 
-export interface ProductListResponse {
-  products: Product[]
+/** Sparse product for listing cards: no description, variants or secondary images. */
+export type ProductSummary = Pick<
+  Product,
+  'id' | 'slug' | 'name' | 'brand' | 'categoryPath' | 'colour' | 'price'
+> & { images: ProductImage[] }
+
+export interface ProductListResponse<P = Product> {
+  products: P[]
   pagination: Pagination
   facets: Facets
 }

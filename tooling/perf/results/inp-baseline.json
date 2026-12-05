@@ -1,0 +1,197 @@
+{
+  "mode": "baseline",
+  "runs": 9,
+  "cpuThrottle": 4,
+  "chrome": "158.0.8127.108",
+  "collectedAt": "2026-12-05T05:59:32.722Z",
+  "inp": {
+    "median": 320,
+    "min": 312,
+    "max": 368,
+    "values": [320, 312, 320, 312, 312, 368, 320, 320, 320]
+  },
+  "samples": [
+    {
+      "inp": 320,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 17ms, processing 285ms, presentation 18ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1612
+    },
+    {
+      "inp": 312,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 15ms, processing 282ms, presentation 15ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1224
+    },
+    {
+      "inp": 320,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 18ms, processing 282ms, presentation 21ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1220
+    },
+    {
+      "inp": 312,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 17ms, processing 280ms, presentation 15ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1208
+    },
+    {
+      "inp": 312,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 17ms, processing 277ms, presentation 18ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1332
+    },
+    {
+      "inp": 368,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 14ms, processing 327ms, presentation 27ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1204
+    },
+    {
+      "inp": 320,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 16ms, processing 289ms, presentation 15ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1220
+    },
+    {
+      "inp": 320,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 18ms, processing 281ms, presentation 21ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1200
+    },
+    {
+      "inp": 320,
+      "inpAttribution": "input.accent-accent.shrink-0.size-5 (pointer; input delay 16ms, processing 284ms, presentation 20ms)",
+      "cls": 0.7416753308291852,
+      "lcp": 1368
+    }
+  ],
+  "loads": {
+    "home": {
+      "lcp": 1060,
+      "cls": 0.04739336492890995,
+      "runs": [
+        {
+          "lcp": 1428,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1048,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1048,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1060,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1068,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1068,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1052,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1068,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1044,
+          "cls": 0.04739336492890995
+        }
+      ]
+    },
+    "plp": {
+      "lcp": 1208,
+      "cls": 0.04739336492890995,
+      "runs": [
+        {
+          "lcp": 1384,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1192,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1208,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1188,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1200,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1236,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1352,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1196,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1212,
+          "cls": 0.04739336492890995
+        }
+      ]
+    },
+    "pdp": {
+      "lcp": 980,
+      "cls": 0.04739336492890995,
+      "runs": [
+        {
+          "lcp": 1084,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 980,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 988,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 968,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 972,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 960,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1028,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 1000,
+          "cls": 0.04739336492890995
+        },
+        {
+          "lcp": 968,
+          "cls": 0.04739336492890995
+        }
+      ]
+    }
+  }
+}

@@ -6,6 +6,8 @@ import {
   type RawQuery,
 } from '@shop/storefront-core'
 
+import { debounce } from '~/perf/scheduling'
+
 const URL_SYNC_DELAY_MS = 250
 
 /**
@@ -13,37 +15,45 @@ const URL_SYNC_DELAY_MS = 250
  * follows a moment later, so rapid clicks produce one history update and one request, not many.
  * Opening a URL, or going back/forward, loads that state.
  */
-export function usePlpFilters() {
+export function usePlpFilters(options: { onChange?: (filters: FilterState) => void } = {}) {
+  const { isBaseline } = usePerfMode()
   const route = useRoute()
   const router = useRouter()
 
   const filters = ref<FilterState>(parseFilterState(route.query as RawQuery))
   const key = (state: FilterState) => JSON.stringify(serializeFilterState(state))
 
-  let timer: ReturnType<typeof setTimeout> | undefined
   const syncUrl = () => {
-    timer = undefined
     if (key(filters.value) === key(parseFilterState(route.query as RawQuery))) return
     void router.replace({ query: serializeFilterState(filters.value) })
   }
+  const debouncedSync = debounce(syncUrl, URL_SYNC_DELAY_MS)
 
   function set(next: FilterState) {
+    if (isBaseline) {
+      // Baseline: heavy work first, in the input handler, then a navigation per change.
+      options.onChange?.(next)
+      filters.value = next
+      syncUrl()
+      return
+    }
+    // Optimized: the visible state updates now; the rest follows without blocking the handler.
     filters.value = next
-    clearTimeout(timer)
-    timer = setTimeout(syncUrl, URL_SYNC_DELAY_MS)
+    debouncedSync()
+    options.onChange?.(next)
   }
 
   // Back/forward or a link to another filter combination.
   watch(
     () => route.query,
     (query) => {
-      if (timer) return // a local change is about to be written; don't overwrite it
+      if (debouncedSync.pending()) return // a local change is about to be written; don't overwrite it
       const parsed = parseFilterState(query as RawQuery)
       if (key(parsed) !== key(filters.value)) filters.value = parsed
     },
   )
 
-  onBeforeUnmount(() => clearTimeout(timer))
+  onBeforeUnmount(debouncedSync.cancel)
 
   const model = <K extends 'brands' | 'sizes' | 'colours'>(facet: K) =>
     computed({

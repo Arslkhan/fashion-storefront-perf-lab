@@ -1,0 +1,197 @@
+{
+  "mode": "optimized",
+  "runs": 9,
+  "cpuThrottle": 4,
+  "chrome": "158.0.8127.108",
+  "collectedAt": "2026-12-05T06:03:19.634Z",
+  "inp": {
+    "median": 80,
+    "min": 72,
+    "max": 104,
+    "values": [104, 80, 80, 88, 80, 80, 80, 88, 72]
+  },
+  "samples": [
+    {
+      "inp": 104,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 20ms, processing 51ms, presentation 34ms)",
+      "cls": 0,
+      "lcp": 1324
+    },
+    {
+      "inp": 80,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 18ms, processing 33ms, presentation 29ms)",
+      "cls": 0,
+      "lcp": 1052
+    },
+    {
+      "inp": 80,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 18ms, processing 34ms, presentation 29ms)",
+      "cls": 0,
+      "lcp": 1048
+    },
+    {
+      "inp": 88,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 19ms, processing 34ms, presentation 35ms)",
+      "cls": 0,
+      "lcp": 1064
+    },
+    {
+      "inp": 80,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 18ms, processing 35ms, presentation 28ms)",
+      "cls": 0,
+      "lcp": 1172
+    },
+    {
+      "inp": 80,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 18ms, processing 36ms, presentation 27ms)",
+      "cls": 0,
+      "lcp": 1032
+    },
+    {
+      "inp": 80,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 18ms, processing 34ms, presentation 28ms)",
+      "cls": 0,
+      "lcp": 1068
+    },
+    {
+      "inp": 88,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 17ms, processing 33ms, presentation 38ms)",
+      "cls": 0,
+      "lcp": 1064
+    },
+    {
+      "inp": 72,
+      "inpAttribution": "button.bg-surface.border.border-ink.disabled:border-line.disabled:cursor-not-allowed.disabled:text-muted.font-medium.gap-2.hover:bg-subtle.inline-flex.items-center.justify-center.lg:hidden.min-h-(--min-target).px-5.rounded-md.text-ink.text-sm.transition-colors (pointer; input delay 19ms, processing 32ms, presentation 21ms)",
+      "cls": 0,
+      "lcp": 1164
+    }
+  ],
+  "loads": {
+    "home": {
+      "lcp": 888,
+      "cls": 0,
+      "runs": [
+        {
+          "lcp": 888,
+          "cls": 0
+        },
+        {
+          "lcp": 892,
+          "cls": 0
+        },
+        {
+          "lcp": 876,
+          "cls": 0
+        },
+        {
+          "lcp": 868,
+          "cls": 0
+        },
+        {
+          "lcp": 892,
+          "cls": 0
+        },
+        {
+          "lcp": 872,
+          "cls": 0
+        },
+        {
+          "lcp": 888,
+          "cls": 0
+        },
+        {
+          "lcp": 856,
+          "cls": 0
+        },
+        {
+          "lcp": 916,
+          "cls": 0
+        }
+      ]
+    },
+    "plp": {
+      "lcp": 1040,
+      "cls": 0,
+      "runs": [
+        {
+          "lcp": 1172,
+          "cls": 0
+        },
+        {
+          "lcp": 1032,
+          "cls": 0
+        },
+        {
+          "lcp": 1048,
+          "cls": 0
+        },
+        {
+          "lcp": 1032,
+          "cls": 0
+        },
+        {
+          "lcp": 1036,
+          "cls": 0
+        },
+        {
+          "lcp": 1056,
+          "cls": 0
+        },
+        {
+          "lcp": 1180,
+          "cls": 0
+        },
+        {
+          "lcp": 1032,
+          "cls": 0
+        },
+        {
+          "lcp": 1040,
+          "cls": 0
+        }
+      ]
+    },
+    "pdp": {
+      "lcp": 996,
+      "cls": 0,
+      "runs": [
+        {
+          "lcp": 1088,
+          "cls": 0
+        },
+        {
+          "lcp": 996,
+          "cls": 0
+        },
+        {
+          "lcp": 996,
+          "cls": 0
+        },
+        {
+          "lcp": 988,
+          "cls": 0
+        },
+        {
+          "lcp": 972,
+          "cls": 0
+        },
+        {
+          "lcp": 1000,
+          "cls": 0
+        },
+        {
+          "lcp": 1012,
+          "cls": 0
+        },
+        {
+          "lcp": 992,
+          "cls": 0
+        },
+        {
+          "lcp": 980,
+          "cls": 0
+        }
+      ]
+    }
+  }
+}

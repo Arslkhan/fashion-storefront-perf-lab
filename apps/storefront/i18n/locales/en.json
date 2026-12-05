@@ -75,7 +75,8 @@
     "nextPage": "Next page",
     "page": "Page {page}",
     "closeFilters": "Close filters",
-    "productList": "Products"
+    "productList": "Products",
+    "insights": "Average price in view {price} · top match {brand}"
   },
   "sort": {
     "recommended": "Recommended",

@@ -19,6 +19,20 @@ describe('toProductSearchParams', () => {
   })
 })
 
+describe('getProductSummaries', () => {
+  it('requests the sparse card fieldset', async () => {
+    const fetchMock = vi.fn(async () => json({ products: [] }))
+    const client = createCommerceClient({
+      baseUrl: 'http://api.test',
+      fetch: fetchMock as unknown as typeof fetch,
+    })
+    await client.getProductSummaries({ categoryPath: '/women', page: 2 })
+    expect((fetchMock.mock.calls[0] as unknown as [string])[0]).toBe(
+      'http://api.test/api/products?category=%2Fwomen&page=2&fields=card',
+    )
+  })
+})
+
 describe('createCommerceClient', () => {
   it('sends the session header and JSON bodies', async () => {
     const fetchMock = vi.fn(async () => json({ items: [] }))

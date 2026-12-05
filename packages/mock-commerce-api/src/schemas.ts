@@ -18,6 +18,7 @@ export const productQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(MAX_PER_PAGE).default(DEFAULT_PER_PAGE),
   q: z.string().trim().min(1).optional(),
+  fields: z.enum(['full', 'card']).default('full'),
 })
 
 export const idParam = z.object({ id: z.coerce.number().int().positive() })

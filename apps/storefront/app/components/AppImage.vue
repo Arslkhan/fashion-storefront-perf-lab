@@ -15,6 +15,7 @@ const props = defineProps<{
 
 const WIDTH_STEPS = [160, 240, 320, 480, 640, 800, 1024, 1280, 1600]
 
+const { isBaseline } = usePerfMode()
 const img = useImage()
 const urlFor = (w: number) =>
   img(props.src, { width: w, height: Math.round((w * props.height) / props.width) })
@@ -26,7 +27,7 @@ const widths = computed(() => {
 const srcset = computed(() => widths.value.map((w) => `${urlFor(w)} ${w}w`).join(', '))
 const fallbackSrc = computed(() => urlFor(props.width))
 
-if (props.preload) {
+if (props.preload && !isBaseline) {
   useHead({
     link: [
       {
@@ -43,7 +44,16 @@ if (props.preload) {
 </script>
 
 <template>
+  <!-- Baseline: full-size file, no srcset, no intrinsic size, no priority hints, lazy even for LCP. -->
   <img
+    v-if="isBaseline"
+    :src="urlFor(WIDTH_STEPS.at(-1)!)"
+    :alt="alt"
+    loading="lazy"
+    class="size-full object-cover"
+  />
+  <img
+    v-else
     :src="fallbackSrc"
     :srcset="srcset"
     :sizes="sizes"

@@ -34,6 +34,10 @@ export const rpcMethods = {
   getBrands: catalog('getBrands', (_: void, { client }) => client.getBrands()),
 
   getProducts: catalog('getProducts', (p: ProductListParams, { client }) => client.getProducts(p)),
+  /** Listing cards only (sparse fieldsets), the lean alternative to `getProducts`. */
+  getProductSummaries: catalog('getProductSummaries', (p: ProductListParams, { client }) =>
+    client.getProductSummaries(p),
+  ),
   getProductById: catalog('getProductById', (p: { id: number }, { client }) =>
     client.getProductById(p.id),
   ),

@@ -9,7 +9,8 @@
     "preview": "nuxt preview --port 3000",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
@@ -22,14 +23,16 @@
     "nuxt": "^4.7.1",
     "pinia": "^4.1.0",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "web-vitals": "^6.2.3"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
+    "@shop/eslint-config": "workspace:*",
     "@shop/tsconfig": "workspace:*",
     "eslint": "^9.39.5",
     "typescript": "~5.9.3",
-    "vue-tsc": "^3.0.0",
-    "@shop/eslint-config": "workspace:*"
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.0.0"
   }
 }

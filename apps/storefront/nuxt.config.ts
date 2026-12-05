@@ -6,11 +6,16 @@ export default defineNuxtConfig({
   modules: ['@shop/storefront-nuxt', '@nuxtjs/i18n', '@nuxt/image', '@pinia/nuxt', '@nuxt/eslint'],
 
   css: ['@shop/ui/styles.css'],
-  vite: { plugins: [tailwindcss()] },
+  // Cast: vitest pulls a second install of Vite 8 (different peer set), so the plugin's type comes
+  // from a structurally identical but nominally different `vite`. Runtime is unaffected.
+  vite: { plugins: [tailwindcss() as never] },
   build: { transpile: ['@shop/ui', '@shop/storefront-core'] },
 
   runtimeConfig: {
     public: {
+      // 'baseline' | 'optimized'. Build-time default from PERF_MODE, overridable at runtime with
+      // NUXT_PUBLIC_PERF_MODE. See PERFORMANCE.md.
+      perfMode: process.env.PERF_MODE ?? 'optimized',
       // Overridable with NUXT_PUBLIC_SITE_URL. Used for canonical and hreflang URLs.
       siteUrl: 'http://localhost:3000',
     },

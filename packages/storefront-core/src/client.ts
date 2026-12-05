@@ -7,6 +7,7 @@ import type {
   Product,
   ProductListParams,
   ProductListResponse,
+  ProductSummary,
   Wishlist,
 } from './types'
 
@@ -93,6 +94,12 @@ export function createCommerceClient(options: CommerceClientOptions) {
     getProducts: (params: ProductListParams = {}) => {
       const qs = toProductSearchParams(params).toString()
       return get<ProductListResponse>(`/api/products${qs ? `?${qs}` : ''}`)
+    },
+    /** Same listing with sparse fieldsets (`fields=card`): far smaller payloads for grids. */
+    getProductSummaries: (params: ProductListParams = {}) => {
+      const qs = toProductSearchParams(params)
+      qs.set('fields', 'card')
+      return get<ProductListResponse<ProductSummary>>(`/api/products?${qs.toString()}`)
     },
     getProductById: (id: number) => get<Product>(`/api/products/${id}`),
     getRecommendations: (id: number) => get<Product[]>(`/api/products/${id}/recommendations`),

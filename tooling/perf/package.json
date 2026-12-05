@@ -1,0 +1,20 @@
+{
+  "name": "@shop/perf-lab",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Performance lab tooling: Lighthouse CI configs, INP collector, report generator",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "lhci:baseline": "lhci autorun --config=lighthouserc.baseline.cjs",
+    "lhci:optimized": "lhci autorun --config=lighthouserc.optimized.cjs",
+    "inp": "node scripts/collect-inp.mjs",
+    "report": "node scripts/report.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "vitest": "^5.1.2"
+  }
+}

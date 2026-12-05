@@ -12,6 +12,7 @@ import {
 
 const route = useRoute()
 const { t, locale } = useI18n()
+const { isBaseline } = usePerfMode()
 const localePath = useLocalePath()
 const { categoryLabel, colourLabel } = useLabels()
 const ui = useUiStore()
@@ -188,6 +189,7 @@ async function addToBasket() {
       </div>
     </div>
 
-    <ProductRecommendations :product-id="p.id" />
+    <ProductRecommendations v-if="isBaseline" :product-id="p.id" />
+    <LazyProductRecommendations v-else hydrate-on-visible :product-id="p.id" />
   </div>
 </template>

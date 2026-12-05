@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { BrandCarousel, CategoryTile, HeroBanner } from '@shop/ui'
+import { CategoryTile, HeroBanner } from '@shop/ui'
 
 const { t } = useI18n()
+const { isBaseline } = usePerfMode()
 const localePath = useLocalePath()
 const { categoryLabel } = useLabels()
 const NuxtLink = resolveComponent('NuxtLink')
@@ -55,18 +56,8 @@ const tiles = [
       </ul>
     </section>
 
-    <section v-if="brands?.length" aria-labelledby="home-brands">
-      <h2 id="home-brands" class="mb-4 text-xl font-semibold">{{ t('home.brands') }}</h2>
-      <BrandCarousel
-        :link-component="NuxtLink"
-        :brands="
-          brands.map((b) => ({
-            name: b.name,
-            href: localePath({ path: '/c/women', query: { brand: b.slug } }),
-          }))
-        "
-        :label="t('home.brands')"
-      />
-    </section>
+    <!-- Below the fold: optimized hydrates it only when it scrolls into view. -->
+    <HomeBrands v-if="isBaseline" :brands="brands ?? []" />
+    <LazyHomeBrands v-else hydrate-on-visible :brands="brands ?? []" />
   </div>
 </template>
