@@ -15,6 +15,15 @@ export interface StorefrontRuntimeConfig {
     /** TTL in seconds. */
     ttl: number
     maxEntries: number
+    redis: {
+      /** e.g. `redis://localhost:6379`. Empty keeps the in-memory cache. Needs `ioredis` installed. */
+      url: string
+      prefix: string
+    }
+  }
+  telemetry: {
+    /** Wraps RPC calls in OpenTelemetry spans. Needs `@opentelemetry/api` and a registered SDK. */
+    enabled: boolean
   }
   session: {
     cookieName: string
@@ -47,7 +56,8 @@ export default defineNuxtModule<ModuleOptions>({
 
     const defaults: StorefrontRuntimeConfig = {
       api: { baseUrl: 'http://localhost:4000', timeoutMs: 10_000, headers: {} },
-      cache: { enabled: true, ttl: 30, maxEntries: 1000 },
+      cache: { enabled: true, ttl: 30, maxEntries: 1000, redis: { url: '', prefix: 'sf:' } },
+      telemetry: { enabled: false },
       session: { cookieName: 'sf_session', maxAge: 60 * 60 * 24 * 30 },
     }
     nuxt.options.runtimeConfig.storefront = defu(

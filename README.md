@@ -48,8 +48,8 @@ flowchart LR
 | `tooling/*`                  | Shared tsconfig, ESLint and Prettier configs                                                         |
 
 RPC methods run on the server (`POST /api/rpc/:method`); during SSR they are called in-process. The
-catalogue is cached for 30 s; basket and wishlist are never cached. `CacheStore` maps onto Redis
-commands, but only the in-memory implementation exists today.
+catalogue is cached for 30 s; basket and wishlist are never cached. `CacheStore` has an
+in-memory default and a Redis adapter (see below).
 
 ## Run it
 
@@ -106,11 +106,36 @@ pnpm report               # rewrites the results tables in PERFORMANCE.md
 
 Set `CHROME_PATH` if Chrome is not in the default macOS location.
 
+## Optional: Redis cache and OpenTelemetry
+
+Both are off by default and need an extra package that you install yourself.
+
+```bash
+docker compose up -d redis
+pnpm --filter @shop/storefront add ioredis
+NUXT_STOREFRONT_CACHE_REDIS_URL=redis://localhost:6379 pnpm dev
+```
+
+`createRedisCache` (in `storefront-core`) takes any ioredis-style client. Redis failures count as
+cache misses and are logged, so an outage never breaks a page. If `ioredis` is missing or the URL is
+unreachable at start-up, the server logs a warning and uses the in-memory cache.
+
+```bash
+pnpm --filter @shop/storefront add @opentelemetry/api   # plus an SDK registered by your app
+NUXT_STOREFRONT_TELEMETRY_ENABLED=true pnpm dev
+```
+
+With telemetry enabled, each RPC call runs in a span named `rpc <method>` (errors are recorded).
+Without the package it logs a warning and does nothing. Exporter and SDK setup are left to the host.
+
 ## Status
 
 Done: monorepo and tooling, mock API, SDK and Nuxt module, UI library and Storybook, pages, the
-performance lab, unit and end-to-end tests.
+performance lab, unit and end-to-end tests, Redis cache adapter, OpenTelemetry hook.
 
-Not done: a Redis `CacheStore` adapter (with `docker-compose`), an OpenTelemetry hook stub, Nuxt
-composable tests with `@nuxt/test-utils`, and reducing the shared entry bundle that dominates
-Lighthouse's simulated LCP.
+Verified: the Redis adapter and the OpenTelemetry hook are unit-tested against fakes, and the
+fallbacks were checked by running the server without the packages. Not verified: a run against a
+real Redis server or a real OpenTelemetry SDK (neither was available where this was built).
+
+Not done: Nuxt composable tests with `@nuxt/test-utils`, and reducing the shared entry bundle that
+dominates Lighthouse's simulated LCP.

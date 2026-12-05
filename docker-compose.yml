@@ -1,0 +1,15 @@
+# Optional Redis for the server-side catalogue cache. The default is the in-memory cache.
+#   docker compose up -d redis
+#   NUXT_STOREFRONT_CACHE_REDIS_URL=redis://localhost:6379 pnpm dev
+# Also needs the client: pnpm --filter @shop/storefront add ioredis
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    command: ['redis-server', '--maxmemory', '64mb', '--maxmemory-policy', 'allkeys-lru']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5

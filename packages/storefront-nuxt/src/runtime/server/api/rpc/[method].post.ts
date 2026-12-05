@@ -1,6 +1,7 @@
 import { isRpcMethodName, rpcMethods, type RpcContext } from '@shop/storefront-core'
 import { createError, defineEventHandler, getRouterParam, readBody } from 'h3'
-import { createRpcContext, toHttpError } from '../../utils/context'
+import { useRuntimeConfig } from 'nitropack/runtime'
+import { createRpcContext, getTelemetry, toHttpError } from '../../utils/context'
 
 type AnyRpcMethod = (params: unknown, ctx: RpcContext) => Promise<unknown>
 
@@ -12,7 +13,12 @@ export default defineEventHandler(async (event) => {
   }
   const params = await readBody(event)
   try {
-    return await (rpcMethods[name] as AnyRpcMethod)(params, createRpcContext(event))
+    const telemetry = await getTelemetry(useRuntimeConfig(event).storefront.telemetry.enabled)
+    return await telemetry.span(
+      `rpc ${name}`,
+      { 'rpc.system': 'storefront', 'rpc.method': name },
+      async () => (rpcMethods[name] as AnyRpcMethod)(params, await createRpcContext(event)),
+    )
   } catch (error) {
     throw toHttpError(error)
   }
